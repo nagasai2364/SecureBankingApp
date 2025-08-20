@@ -1,0 +1,49 @@
+## Visual Studio temporary files and build results
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache
+.vs/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# NuGet Packages
+*.nupkg
+*.snupkg
+**/packages/*
+
+# Azure specific
+*.pubxml
+*.PublishSettings
+
+# Sensitive data
+appsettings.Development.json
+appsettings.Production.json
+secrets.json
+
+# Database
+*.mdf
+*.ldf
+
+# IDEs
+.idea/
+*.sln.iml
+.DS_Store
