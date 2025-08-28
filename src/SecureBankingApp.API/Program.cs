@@ -6,8 +6,19 @@ using SecureBankingApp.Infrastructure.Data;
 using SecureBankingApp.Core.Interfaces;
 using SecureBankingApp.Infrastructure.Data.Repositories;
 using SecureBankingApp.Services;
+using SecureBankingApp.API.Middleware;
+using Azure.Identity;
+using Azure.Security.KeyVault.Secrets;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Azure Key Vault Configuration
+var keyVaultUrl = builder.Configuration["KeyVault:VaultUri"];
+if (!string.IsNullOrEmpty(keyVaultUrl))
+{
+    var secretClient = new SecretClient(new Uri(keyVaultUrl), new DefaultAzureCredential());
+    builder.Configuration.AddAzureKeyVault(secretClient, new Azure.Extensions.AspNetCore.Configuration.Secrets.KeyVaultSecretManager());
+}
 
 // Azure AD B2C Authentication
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -32,7 +43,7 @@ builder.Services.AddAuthorization(options =>
         policy.RequireRole("Admin"));
 });
 
-// Database Configuration
+// Database Configuration with Always Encrypted
 var connectionString = builder.Configuration.GetConnectionString("BankingDatabase");
 builder.Services.AddDbContext<BankingContext>(options =>
     options.UseSqlServer(connectionString, sqlOptions =>
@@ -103,6 +114,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseMiddleware<AuditLoggingMiddleware>();
 
 app.UseAuthentication();
 app.UseAuthorization();
