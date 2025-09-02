@@ -43,7 +43,7 @@ builder.Services.AddAuthorization(options =>
         policy.RequireRole("Admin"));
 });
 
-// Database Configuration with Always Encrypted
+// Database Configuration
 var connectionString = builder.Configuration.GetConnectionString("BankingDatabase");
 builder.Services.AddDbContext<BankingContext>(options =>
     options.UseSqlServer(connectionString, sqlOptions =>
@@ -63,6 +63,18 @@ builder.Services.AddScoped<TransactionService>();
 
 // Controllers
 builder.Services.AddControllers();
+
+// CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins(builder.Configuration.GetSection("AllowedOrigins").Get<string[]>() ?? Array.Empty<string>())
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();
+    });
+});
 
 // Swagger/OpenAPI
 builder.Services.AddEndpointsApiExplorer();
@@ -114,6 +126,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("AllowFrontend");
 
 app.UseMiddleware<AuditLoggingMiddleware>();
 
