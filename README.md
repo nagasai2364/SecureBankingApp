@@ -1,6 +1,9 @@
 # Secure Cloud-Native Banking Application
 
-A full-stack .NET Core 8 banking application demonstrating secure cloud architecture with Azure PaaS services, OAuth 2.0 authentication, and role-based access control.
+[![.NET](https://img.shields.io/badge/.NET-8.0-blue)](https://dotnet.microsoft.com/)
+[![Azure](https://img.shields.io/badge/Azure-Cloud-0078D4)](https://azure.microsoft.com/)
+
+A full-stack .NET Core 8 banking application with Azure PaaS services, OAuth 2.0 authentication, and RBAC.
 
 ## 🏗️ Architecture
 
@@ -9,12 +12,26 @@ A full-stack .NET Core 8 banking application demonstrating secure cloud architec
 - **Database:** Azure SQL Database with Always Encrypted
 - **Cloud Services:** Azure App Service, Azure Key Vault, Application Insights
 
-## Status
-🚧 Under Development
+## 🔐 Security Features
 
-## Features (Planned)
-- User authentication with Azure AD B2C
+- Azure AD B2C authentication with MFA support
 - Role-based access control (Customer, Teller, Manager, Admin)
-- Encrypted data storage with Always Encrypted
-- RESTful API with comprehensive audit logging
-- Load tested for 1000+ concurrent users
+- Always Encrypted for sensitive database columns
+- Azure Key Vault integration for secrets management
+- Comprehensive audit logging for compliance
+- TLS 1.3 for all communications
+
+## 📋 Prerequisites
+
+- .NET 8 SDK
+- Azure subscription
+- Visual Studio 2022 or VS Code
+- Azure CLI
+
+## 🚀 Quick Start
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/SecureBankingApp.git
+cd SecureBankingApp
